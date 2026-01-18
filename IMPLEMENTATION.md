@@ -40,11 +40,12 @@ Implementation of the Leupold landing page (Figma node: 1-11766) following stric
 - **Contact Section**: Phone, Email, Live Chat with service hours
 - **Copyright**: "©2025 LEUPOLD & STEVENS, INC."
 
-### 4. Main Page
-**Path:** `src/app/leopold/page.tsx`
+### 4. Main Page (Homepage)
+**Path:** `src/app/page.tsx`
 - Combines LeupoldHeader and Footer components
 - 720px gap between sections (per Figma design)
 - Metadata configured for SEO
+- Set as the root homepage at `/`
 
 ## Component Reuse (Per .cursorrules)
 
@@ -122,7 +123,7 @@ npm run dev
 bun dev
 ```
 
-Visit: `http://localhost:3000/leopold`
+Visit: `http://localhost:3000` (Homepage)
 
 ### Production Build
 ```bash
