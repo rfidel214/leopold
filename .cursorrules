@@ -1,0 +1,61 @@
+{
+  "project": {
+    "name": "untitledui-nextjs-starter-kit",
+    "description": "Next.js 16 + React 19 + Tailwind CSS v4 app using Untitled UI React components. Strict adherence to Figma designs and component reuse is mandatory."
+  },
+  "stack": {
+    "framework": "Next.js 16 (App Router)",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS v4 (CSS Variables + @theme)",
+    "uiLibrary": "Untitled UI React (React Aria)",
+    "icons": ["@untitledui/icons", "@untitledui/file-icons"]
+  },
+  "paths": {
+    "appDir": "src/app/",
+    "componentsRoot": "src/components/",
+    "base": "src/components/base/",
+    "application": "src/components/application/",
+    "marketing": "src/components/marketing/",
+    "foundations": "src/components/foundations/",
+    "sharedAssets": "src/components/shared-assets/",
+    "styles": "src/styles/",
+    "hooks": "src/hooks/",
+    "utils": "src/utils/"
+  },
+  "verification_rules": {
+    "strict_audit": [
+      "STOP: Before writing any JSX for a UI element, you MUST 'ls' the relevant directory in src/components to verify if a component exists.",
+      "If a component is 80% similar, you MUST use it and extend it via props/Tailwind rather than writing new HTML.",
+      "FORBIDDEN: Do not create custom SVG components (e.g., function StarIcon()) if the project contains an icon library or foundation components.",
+      "If you are about to write more than 5 lines of raw HTML for a UI element, STOP and search src/components again."
+    ],
+    "branding_consistency": [
+      "Brand assets (Logos, Marks) must be consistent. If Figma provides multiple URLs for the same logo, identify the 'Primary' one and use it everywhere.",
+      "Brand Consistency > Figma Export: If a logo color in the footer differs from the header in the Figma export, prioritize brand consistency and use the primary version.",
+      "Always check src/components/foundations/logo/ for existing brand components before using a raw <img> tag."
+    ]
+  },
+  "figma_mcp_workflow": {
+    "implementation_style": "Literal",
+    "rules": [
+      "Do NOT 'simplify' or 'improve' the Figma layout. Match spacing, gaps, and typography literally.",
+      "If Figma uses a specific hero font (e.g., Pure_Heart), use the CSS variable defined for that font family in src/styles/.",
+      "Workflow: 1. Analyze Figma -> 2. Audit local components -> 3. Fetch missing via CLI -> 4. Literal Implementation.",
+      "If a component is missing, STOP and tell the user to run: npx untitledui@latest add [component-name]"
+    ]
+  },
+  "styling_tailwind_v4": {
+    "rules": [
+      "Tailwind v4 uses CSS variables. Read src/styles/theme.css to understand the design tokens.",
+      "Avoid hardcoded hex colors. Use the CSS variables (e.g., var(--color-brand-500)).",
+      "Match spacing and border radii exactly to the Untitled UI tokens."
+    ]
+  },
+  "nextjs_react19_patterns": {
+    "rules": [
+      "Use React Server Components by default. Use 'use client' only for interactivity.",
+      "Use absolute imports (@/components/...) for all files.",
+      "Follow React Aria patterns for accessibility."
+    ]
+  }
+}
