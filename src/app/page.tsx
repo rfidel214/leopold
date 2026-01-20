@@ -24,10 +24,10 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
     return (
-        <div className="flex size-full flex-col gap-[720px] items-start bg-white">
+        <div className="flex size-full flex-col gap-[500px] md:gap-[720px] items-start bg-white">
             <LeupoldHeader className="flex w-full flex-col items-start" />
             
-            {/* Main content area - 720px gap as per Figma */}
+            {/* Main content area - 500px gap mobile, 720px gap desktop (per Figma) */}
             
             <Footer className="flex w-full flex-col items-start overflow-clip bg-[#0e0e0e]" />
         </div>
